@@ -9,12 +9,12 @@ Summary(es.UTF-8):	Libgcrypt es una biblioteca general de desarrole embasada em 
 Summary(pl.UTF-8):	Biblioteka kryptograficzna oparta na kodzie GnuPG
 Summary(pt_BR.UTF-8):	libgcrypt é uma biblioteca de criptografia de uso geral baseada no GnuPG
 Name:		libgcrypt
-Version:	1.11.1
+Version:	1.11.2
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://www.gnupg.org/ftp/gcrypt/libgcrypt/%{name}-%{version}.tar.bz2
-# Source0-md5:	66bf74fd479dbba81e9283b669ad4233
+# Source0-md5:	84ce2ad07794b987fe6341b63cf5f537
 Patch0:		%{name}-info.patch
 Patch1:		%{name}-libgcrypt_config.patch
 URL:		https://directory.fsf.org/wiki/Libgcrypt
