@@ -27,7 +27,7 @@ BuildRequires:	gcc >= 5:3.2
 BuildRequires:	libgpg-error-devel >= 1.49
 BuildRequires:	libtool >= 2:2.2.6
 BuildRequires:	texinfo
-Requires:	libgpg-error >= 1.49
+Requires:	libgpg-error%{?_isa} >= 1.49
 # getrandom() for getentropy()
 Requires:	uname(release) >= 3.17
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -62,7 +62,7 @@ GnuPG.
 Summary:	Additional binary tools for libgcrypt
 Summary(pl.UTF-8):	Dodatkowe narzędzia dla biblioteki libgcrypt
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description tools
 Additional binary tools for libgcrypt.
@@ -76,9 +76,9 @@ Summary(es.UTF-8):	Archivos de desarrollo de libgcrypt
 Summary(pl.UTF-8):	Pliki nagłówkowe i inne do libgcrypt
 Summary(pt_BR.UTF-8):	Arquivos de desenvolvimento da libgcrypt
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-%{?with_libcap:Requires:	libcap-devel}
-Requires:	libgpg-error-devel >= 1.49
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+%{?with_libcap:Requires:	libcap-devel%{?_isa}}
+Requires:	libgpg-error-devel%{?_isa} >= 1.49
 
 %description devel
 Header files etc to develop libgcrypt applications.
@@ -95,7 +95,7 @@ Summary(es.UTF-8):	Archivos de desarrollo de libgcrypt - estatico
 Summary(pl.UTF-8):	Biblioteka statyczna libgcrypt
 Summary(pt_BR.UTF-8):	Arquivos de desenvolvimento da libgcrypt - biblioteca estática
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libgcrypt library.
@@ -110,7 +110,7 @@ Bibliotecas de desenvolvimento para libgcrypt - estático.
 Summary:	Static dietlibc libgcrypt library
 Summary(pl.UTF-8):	Biblioteka statyczna dietlibc libgcrypt
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description dietlibc
 Static dietlibc libgcrypt library.
