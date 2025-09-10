@@ -10,7 +10,7 @@ Summary(pl.UTF-8):	Biblioteka kryptograficzna oparta na kodzie GnuPG
 Summary(pt_BR.UTF-8):	libgcrypt é uma biblioteca de criptografia de uso geral baseada no GnuPG
 Name:		libgcrypt
 Version:	1.11.2
-Release:	1
+Release:	2
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://www.gnupg.org/ftp/gcrypt/libgcrypt/%{name}-%{version}.tar.bz2
@@ -26,6 +26,7 @@ BuildRequires:	gcc >= 5:3.2
 %{?with_libcap:BuildRequires:	libcap-devel}
 BuildRequires:	libgpg-error-devel >= 1.49
 BuildRequires:	libtool >= 2:2.2.6
+BuildRequires:	sed >= 4.0
 BuildRequires:	texinfo
 Requires:	libgpg-error%{?_isa} >= 1.49
 # getrandom() for getentropy()
@@ -161,7 +162,9 @@ rm -rf $RPM_BUILD_ROOT
 	DESTDIR=$RPM_BUILD_ROOT \
 	m4datadir=%{_aclocaldir}
 
-install -d $RPM_BUILD_ROOT/%{_lib}
+install -d $RPM_BUILD_ROOT/{%{_bindir},%{_lib}}
+%{__sed} -i -e '/^version=/s/-unknown//' src/libgcrypt-config
+%{__mv} src/libgcrypt-config $RPM_BUILD_ROOT/%{_bindir}
 %{__mv} $RPM_BUILD_ROOT%{_libdir}/libgcrypt.so.* $RPM_BUILD_ROOT/%{_lib}
 ln -sf /%{_lib}/$(basename $RPM_BUILD_ROOT/%{_lib}/libgcrypt.so.*.*.*) \
 	$RPM_BUILD_ROOT%{_libdir}/libgcrypt.so
@@ -195,6 +198,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files devel
 %defattr(644,root,root,755)
+%attr(755,root,root) %{_bindir}/libgcrypt-config
 %attr(755,root,root) %{_libdir}/libgcrypt.so
 %{_libdir}/libgcrypt.la
 %{_includedir}/gcrypt*.h
