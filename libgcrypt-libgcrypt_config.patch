@@ -5,7 +5,7 @@
      libs_final="$libs"
  
 -    # Set up `libdirs'.
--    if test "x$libdir" != "x/usr/lib" -a "x$libdir" != "x/lib"; then
+-    if test "x$libdir" != "x/usr/lib" && test "x$libdir" != "x/lib"; then
 -	libdirs="-L$libdir"
 -    fi
 -
