@@ -24,11 +24,11 @@ BuildRequires:	binutils >= 2:2.12
 %{?with_dietlibc:BuildRequires:	dietlibc-static >= 2:0.31-5}
 BuildRequires:	gcc >= 5:3.2
 %{?with_libcap:BuildRequires:	libcap-devel}
-BuildRequires:	libgpg-error-devel >= 1.49
+BuildRequires:	libgpg-error-devel >= 1.56
 BuildRequires:	libtool >= 2:2.2.6
 BuildRequires:	sed >= 4.0
 BuildRequires:	texinfo
-Requires:	libgpg-error%{?_isa} >= 1.49
+Requires:	libgpg-error%{?_isa} >= 1.56
 # getrandom() for getentropy()
 Requires:	uname(release) >= 3.17
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -79,7 +79,7 @@ Summary(pt_BR.UTF-8):	Arquivos de desenvolvimento da libgcrypt
 Group:		Development/Libraries
 Requires:	%{name}%{?_isa} = %{version}-%{release}
 %{?with_libcap:Requires:	libcap-devel%{?_isa}}
-Requires:	libgpg-error-devel%{?_isa} >= 1.49
+Requires:	libgpg-error-devel%{?_isa} >= 1.56
 
 %description devel
 Header files etc to develop libgcrypt applications.
